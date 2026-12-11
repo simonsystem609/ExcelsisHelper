@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "version": "1.4.39",
+  "state": "public-release",
+  "files": [
+    {
+      "name": "automation.css",
+      "bytes": 36163,
+      "sha256": "8D16DF02CE5E84C6AC4C2C6085B54F7B1D3C048B42647E7588B1199AD4F797AD"
+    },
+    {
+      "name": "automation.html",
+      "bytes": 42492,
+      "sha256": "DDF143443C48BD0C7A287A84E5E85B3C572A274719F59B512229E4379CF81AF3"
+    },
+    {
+      "name": "automation.js",
+      "bytes": 223653,
+      "sha256": "2AC60356A3DF2AA6503398919EC748EB4B9A7091169E690D74A061AA317A3566"
+    },
+    {
+      "name": "build/icon-256.png",
+      "bytes": 16574,
+      "sha256": "F1653107DED6F64DD49B8EDB3A03A225F73AD5EB2199B51FBA9AC2B7223D202B"
+    },
+    {
+      "name": "build/icon.ico",
+      "bytes": 118854,
+      "sha256": "A3444857F815256F9F1B36F5625F512A4251BED0CE6F734FA98842F76F83C194"
+    },
+    {
+      "name": "cad-model-runtime-host.cjs",
+      "bytes": 3139,
+      "sha256": "04CE26C8AA51B0292F336976ED99EA4B1B135AB8856F7B0A1D0AD48B3242515B"
+    },
+    {
+      "name": "cad-model-runtime/cad-model-capture.cjs",
+      "bytes": 9741,
+      "sha256": "E12DB178BB38CA90DD1BFB99C647F6FF821669B58F2C4A6066B7BF50881A0944"
+    },
+    {
+      "name": "cad-model-runtime/cad-model-export.cjs",
+      "bytes": 9416,
+      "sha256": "DB3A018326A144D44C80D8F9CD0626E58776DD5A44914688DC23221FA1BF46D0"
+    },
+    {
+      "name": "cad-model-runtime/cad-model-mirror.cjs",
+      "bytes": 65566,
+      "sha256": "C591DAC93397B9F879824916617DD263ED2F4D19DA93F3BB81019A724F7E8DB1"
+    },
+    {
+      "name": "cad-model-runtime/cad-model-workflow.cjs",
+      "bytes": 23554,
+      "sha256": "378F3DA8935C0D055A8D5927BC0E0D49EAB1E52B40A7A5AC7BDDEEAEF63E211A"
+    },
+    {
+      "name": "cad-model-runtime/capture-sw-assembly-geometry.exe",
+      "bytes": 51200,
+      "sha256": "E7F837CFB0DBCAAC9DDFB46C5BF94A96873078877D1F23B339782EA10070448D"
+    },
+    {
+      "name": "cad-model-runtime/export-active-glb.vbs",
+      "bytes": 15902,
+      "sha256": "A290432C9DED9E5998C9AF83725C4E445F7BCA065542500B6AF6DD511AE57D4D"
+    },
+    {
+      "name": "cad-model-runtime/README.md",
+      "bytes": 8997,
+      "sha256": "F57324DC9975583A341877C5024E204E2E9FE39BB5CDAEB5DBB551AF0F7425E3"
+    },
+    {
+      "name": "cad-model-runtime/sw-assembly-capture-session.cjs",
+      "bytes": 6841,
+      "sha256": "634818046C78F1C7526B8F80A94A290A123D68676905EBF3D97B4C38A453B463"
+    },
+    {
+      "name": "company-seed.cjs",
+      "bytes": 12046,
+      "sha256": "63F47933B1992AC386428CDA11C389AF2280B7EE068BD145E7BED682B17EBEF6"
+    },
+    {
+      "name": "date-assembly-runtime-host.cjs",
+      "bytes": 1593,
+      "sha256": "3B5521D7FF0AF5F3FEFB9FD28FA6DF76241F92A25B6B8B4907DA09E524C8E153"
+    },
+    {
+      "name": "docs/BUILDING.md",
+      "bytes": 4709,
+      "sha256": "E6C88DDE2B0428A5E909C85561195C8446D81B9B4E9AF35E77AF90C0078CE2A3"
+    },
+    {
+      "name": "docs/DEPENDENCY_LICENSES.md",
+      "bytes": 33992,
+      "sha256": "ADDAD5A5EFC88D475AE4AED8CC87C7FFDAE68340B050EECACB734B634FC42C71"
+    },
+    {
+      "name": "docs/DXF_EMBEDDED_METADATA_20261013.md",
+      "bytes": 4826,
+      "sha256": "BAC742A4AC07AE5D9917CBB01200C64DA1249DDF7B82F7B75964AFDBE8F4EFE5"
+    },
+    {
+      "name": "docs/DXF_NONUNIFORM_STOCK_20261022.md",
+      "bytes": 879,
+      "sha256": "9AFFBD50FA9DC74163B718515F70CD2A6E5C184B111C703F6EA54CEA887CB435"
+    },
+    {
+      "name": "docs/DXF_OVERFLOW_NUMBERS_20261012.md",
+      "bytes": 1700,
+      "sha256": "7B21450586903F5AE9CFE3DD861F0537BB49645FE7B69D1DF0FEE5F21AD7AA08"
+    },
+    {
+      "name": "docs/DXF_SELECTION_METADATA_20261013.md",
+      "bytes": 4783,
+      "sha256": "B44B95F8B7C99E5CBC4B53E0E3B1CB8D6A8C0B501120844298EB793911D7540D"
+    },
+    {
+      "name": "docs/DXF_SHORT_NAMES_20260930.md",
+      "bytes": 1924,
+      "sha256": "959F570185B01308A35D2A3D6551F52C2871C6316749B5140BE68F2F2A7B1502"
+    },
+    {
+      "name": "docs/DXF_SPLINE_CONTROLS_20261020.md",
+      "bytes": 3245,
+      "sha256": "5C0517CB6A448432DFB6E8DA6BAC9A3A5BA86E4AE47590DABE3005FD75006F39"
+    },
+    {
+      "name": "docs/PROVENANCE.md",
+      "bytes": 1567,
+      "sha256": "00DED2B79F34EBB5B4FF539C5E71643CD9C63CE3CEE027D0579DD8E01F1870A5"
+    },
+    {
+      "name": "docs/RECENT_FOLDER_BUTTONS_20261009.md",
+      "bytes": 2802,
+      "sha256": "FCE41B59F64237F7436F76C3C29D5B71E2874B99F3A1035AEF1CEE9BDA0FE299"
+    },
+    {
+      "name": "docs/RECENT_SEARCH_20261021.md",
+      "bytes": 1596,
+      "sha256": "00172673735F5048131B8613A334A20F7764E43487CD1E8A27A4C9498A945C24"
+    },
+    {
+      "name": "docs/tutorial.md",
+      "bytes": 2743,
+      "sha256": "FFE2106F5A42B0D36739BCFC72A0E4368425D84F24BF0E5500FABA8D31E72CEB"
+    },
+    {
+      "name": "docs/UPDATE_CENTER_20261026.md",
+      "bytes": 2278,
+      "sha256": "D9EA7812C7DC7328932E4E170F91E15BB8A04CE21C6E6A1080C6CC690DB0A661"
+    },
+    {
+      "name": "electron-builder.yml",
+      "bytes": 4423,
+      "sha256": "9A2A276A29E9BCF4D4842928CFBBB922C8B0DDEC76AF166F5E9CC1F859284690"
+    },
+    {
+      "name": "erp-file-links.cjs",
+      "bytes": 6492,
+      "sha256": "137D16281AAD4ECC00035A73CD6C1CB2E8DB6C704FDDDA85DE8585BC4C448262"
+    },
+    {
+      "name": "icon-256.png",
+      "bytes": 16574,
+      "sha256": "F1653107DED6F64DD49B8EDB3A03A225F73AD5EB2199B51FBA9AC2B7223D202B"
+    },
+    {
+      "name": "installer.nsh",
+      "bytes": 2015,
+      "sha256": "CE0E38B5870A6649202CA8883D70A9AA2D1654275A88E2DEEE5328A999FAD051"
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 35823,
+      "sha256": "230184F60BAE2FEAF244F10A8BAC053C8FF33A183BCC365B4D8B876D2B7F4809"
+    },
+    {
+      "name": "licenses/DwgThumbnailReader-MIT.txt",
+      "bytes": 1065,
+      "sha256": "E7C46154307BA55DD92CBE35592ED5093FE129B9D0D8F9A407C39EEA54A1253D"
+    },
+    {
+      "name": "licenses/electron-builder-MIT.txt",
+      "bytes": 1084,
+      "sha256": "BED8D0AB3E6031817F775A641FF37313B0F5591BC8BA0ED79B978DAFBD4231CE"
+    },
+    {
+      "name": "licenses/Electron-MIT.txt",
+      "bytes": 1096,
+      "sha256": "5154E165BD6C2CC0CFBCD8916498C7ABAB0497923BAFCD5CB07673FE8480087D"
+    },
+    {
+      "name": "licenses/Elevate-MIT.txt",
+      "bytes": 1548,
+      "sha256": "74BFD22C73B51E52D841DF15B2A2110A8D1B6874723EF9CA6FC2ECC95973A508"
+    },
+    {
+      "name": "licenses/Lucide-ISC.txt",
+      "bytes": 759,
+      "sha256": "951D2350073E726128ABAE3F65A45DC0C28089E20A639FC8BFA76BFBBEF76D8A"
+    },
+    {
+      "name": "licenses/NSIS-COPYING.txt",
+      "bytes": 15488,
+      "sha256": "6CC665347BE5C84B76BF0FD6F85FBB0C33261E89B3408AA3E3E55DBE95E12D89"
+    },
+    {
+      "name": "licenses/ResEdit-MIT.txt",
+      "bytes": 1060,
+      "sha256": "AD05317184B8CD78A770C1F55E386F600FD23FEB88596C797CEB3CCD49F7D6BC"
+    },
+    {
+      "name": "loading.html",
+      "bytes": 1666,
+      "sha256": "7AB6B29A4D924B59144E0240626560CC161CA052212849E2AAACBCD613D685C8"
+    },
+    {
+      "name": "machining-engine/contracts.cjs",
+      "bytes": 17507,
+      "sha256": "D070AEC93EE5AC2F7D08E5633F6A8E8BC9A3A167BE85BB5AAE9F6BC6D61A31BE"
+    },
+    {
+      "name": "machining-engine/drilling-data.cjs",
+      "bytes": 10509,
+      "sha256": "2DC947187E7789F7223F336B2CA0282BA06871141332689AE021EA8FA575246D"
+    },
+    {
+      "name": "machining-engine/drilling-solver.cjs",
+      "bytes": 11033,
+      "sha256": "A6C557B026CC5AE94A6B3EDB9A4227F6A3CA0DD9A202F86350A884D23748B353"
+    },
+    {
+      "name": "machining-engine/face-milling-solver.cjs",
+      "bytes": 13622,
+      "sha256": "78D1B0C6749F1BD9C21C8142BB154AB505FD177162F3BCAC7CE184A67A43CC4F"
+    },
+    {
+      "name": "machining-engine/formulas.cjs",
+      "bytes": 10094,
+      "sha256": "FB919733B917781FF9F59D51FD366E517BD076A16C3131E81D0DA615DA8FD14A"
+    },
+    {
+      "name": "machining-engine/generic-data.cjs",
+      "bytes": 6841,
+      "sha256": "A4875B846EE3976588AF404063CBD38A328503E1BFE74D47EE71D5A30F6626CF"
+    },
+    {
+      "name": "machining-engine/local-analysis.cjs",
+      "bytes": 37169,
+      "sha256": "6C68C94FFB0BA9ACD8B920BC835B2E8D1EEDE77359B44D4E0ED6048C27413F93"
+    },
+    {
+      "name": "machining-engine/materials.cjs",
+      "bytes": 29152,
+      "sha256": "8491788DDEB3DCA24BF6862B00676B3A72970B7160CB12E84299A74FED522B6B"
+    },
+    {
+      "name": "machining-engine/mpf-analysis-worker.cjs",
+      "bytes": 4180,
+      "sha256": "15D97ED2DC214E689FD15B72DD70E53054FB0F15D544B36D0A5E7643319092D1"
+    },
+    {
+      "name": "machining-engine/mpf-parser.cjs",
+      "bytes": 48648,
+      "sha256": "1661048028B7C86B0AC972DF763C36FB993ECB947DC5B4EA7C285ACB2AE53148"
+    },
+    {
+      "name": "machining-engine/mpf-writer.cjs",
+      "bytes": 13265,
+      "sha256": "58D54229C6ADEA4E97A367B9723A463956DC010B2B525A280CD282C6DEB692DC"
+    },
+    {
+      "name": "machining-engine/process-contracts.cjs",
+      "bytes": 12478,
+      "sha256": "D66510752F831FE1B440BEE34276C857F590791F5882A965F855531FC17C0365"
+    },
+    {
+      "name": "machining-engine/schemas/normalized_cutting_record.schema.json",
+      "bytes": 8639,
+      "sha256": "A34ABB3D7A2CAEA39B7E43D0036C84139C0D5AAC609E0F788A5729EE6B6FFCAB"
+    },
+    {
+      "name": "machining-engine/schemas/recommendation_request.schema.json",
+      "bytes": 16338,
+      "sha256": "A81D8B999821F06A39BE31261B34FFADD4559FAFCEB80537AFF336E9339F2339"
+    },
+    {
+      "name": "machining-engine/schemas/recommendation_response.schema.json",
+      "bytes": 10622,
+      "sha256": "B9A06CAC33289A3425D15BDB9CCCF0AD408FAE8EA85E1DF2AFF22FC8836A9B3A"
+    },
+    {
+      "name": "machining-engine/solver.cjs",
+      "bytes": 20332,
+      "sha256": "B476C02902DBC052CB9362A1527E6CBCCA45A161DADB1EC69AB62F3230C7E7BA"
+    },
+    {
+      "name": "machining-engine/tapping-data.cjs",
+      "bytes": 12356,
+      "sha256": "50DF47ECB3861CA7C72E160213F8BBB3499B86CE516D4E319FDBA16A2A2AB579"
+    },
+    {
+      "name": "machining-engine/tapping-solver.cjs",
+      "bytes": 13782,
+      "sha256": "518F77D74D16BE741A7C65DF96EA7E81F49FCB27F883ACFF16FC75B99B73E899"
+    },
+    {
+      "name": "macros/BackupAssembly_v1.swb",
+      "bytes": 31789,
+      "sha256": "2C2BB6F3D17FF395A752192EC25D41D8EDD02000A8C54BF2B85738F6742DBD16"
+    },
+    {
+      "name": "macros/BackupAssembly_v1.swp",
+      "bytes": 38400,
+      "sha256": "2181B5D6BFEAD7524C110C17B6929E9D76A9651181E39DBDAF65828B3CE02424"
+    },
+    {
+      "name": "macros/BOM_v19_ROfriendy.swb",
+      "bytes": 129233,
+      "sha256": "9DCA7873587B955C4C07AAFCCE7CE1DCD7B9CD14FA651483C989D67BF5D61235"
+    },
+    {
+      "name": "macros/BOM_v19_ROfriendy.swp",
+      "bytes": 154112,
+      "sha256": "352AD26E98B39ED18E56A62D09599DD1B93D328933A97039620AB4EBF058D7F4"
+    },
+    {
+      "name": "macros/BOM_v19.swb",
+      "bytes": 129909,
+      "sha256": "0FC671D648B11FD34A83FD4FE902FD6CA6C93ED5FDCD6189022E7BA408DA9DB9"
+    },
+    {
+      "name": "macros/BOM_v19.swp",
+      "bytes": 153088,
+      "sha256": "D3B761DACDB419AEE3DEC332B5479F68EF6DD5B39F3DF7853BAD2AE141EF9496"
+    },
+    {
+      "name": "macros/CNCDXF_final_v1.swp",
+      "bytes": 94208,
+      "sha256": "918B6CC4796393D4FF3996A37465A2344F561B3BBDC01196ADF3577D17A75A81"
+    },
+    {
+      "name": "macros/CNCDXF_v1.swb",
+      "bytes": 85868,
+      "sha256": "1BBA6F598E9478CC07FC89FDE0A58709FAFFE2A3F9F2CCB874529EDC5CDD992C"
+    },
+    {
+      "name": "macros/CreateCAMCopyV1.swb",
+      "bytes": 23684,
+      "sha256": "DE5CA9CC3A9A02BCEB136FDC6F7A466EF4361D707409878ABB6CB2AC4CD4C570"
+    },
+    {
+      "name": "macros/CreateCAMCopyV1.swp",
+      "bytes": 87552,
+      "sha256": "7869D7E21A22DAFA7676F7D28D8B47E7B22275843C6172491DA9A0820E1EFFC8"
+    },
+    {
+      "name": "macros/DXF_v16_ROfriendy.swb",
+      "bytes": 312910,
+      "sha256": "AB3A29E361B4F48BC37EC819E7682C52CA8E17911E8BE95628C33C4147244379"
+    },
+    {
+      "name": "macros/DXF_v16_ROfriendy.swp",
+      "bytes": 353792,
+      "sha256": "4D021A0126E32AA224AD4C46CE9B6BEBF922706A362E91B74BDFE24057707A52"
+    },
+    {
+      "name": "macros/DXF_v16.swb",
+      "bytes": 314457,
+      "sha256": "5B2A4633B6C2F4FA3022A6DEB7F2F2A4455E604E0EFE0496324E68A60F401E41"
+    },
+    {
+      "name": "macros/DXF_v16.swp",
+      "bytes": 358912,
+      "sha256": "C4D1751AA00DB9FBAB251FF8249F97456AECE01F7A15779957D0CD10DB036A5E"
+    },
+    {
+      "name": "macros/PDF_v1.swb",
+      "bytes": 35418,
+      "sha256": "4D618E6F5E6AC65C0662E478B55506E94652D03E9C7E028EDAE8319201153C9F"
+    },
+    {
+      "name": "macros/PDF_v1.swp",
+      "bytes": 313344,
+      "sha256": "6E779D9F66F81223C8EA4F899540A46F5C731EE5DE5EA051EF8D1DB1DA690263"
+    },
+    {
+      "name": "macros/Radius_v9.swb",
+      "bytes": 61728,
+      "sha256": "CF8B526CFE3F861A80042576C236273300B3477A09D48C0B503724218C29FF2C"
+    },
+    {
+      "name": "macros/Radius_v9.swp",
+      "bytes": 45568,
+      "sha256": "4F30CFC2F84107F465EB6B495A1622DE0C4D224EEAC26CD5291CE8DC9F19ECD0"
+    },
+    {
+      "name": "main.cjs",
+      "bytes": 458639,
+      "sha256": "AB462A86F6A7399D66F56459D84DFE1CF7EAE421129C0093E6FE39D7A0AD6E8D"
+    },
+    {
+      "name": "package-lock.json",
+      "bytes": 96547,
+      "sha256": "64FEED07BE542144DEF39832D646A1608CE770DCB3763A690C4E928146B868CB"
+    },
+    {
+      "name": "package.json",
+      "bytes": 3946,
+      "sha256": "1A610649F96B36981DECE9A6019E4B63A703939F2EE442849D728AFFA118D4EA"
+    },
+    {
+      "name": "preload.cjs",
+      "bytes": 7687,
+      "sha256": "046256CF4B73CC5EA9163719312C7E5B8DA49CF548A363B861AB203A375CDE19"
+    },
+    {
+      "name": "project-folders.cjs",
+      "bytes": 8552,
+      "sha256": "EFA9EB19343D8235F7842B128BBF166482137DD37E1BB83B7DE95803CDB9FA0D"
+    },
+    {
+      "name": "README.md",
+      "bytes": 1240,
+      "sha256": "6EE37C959E2B3066EC8E8785DD0DEDC059BDA70046580CEC94BFD61309D6ADFC"
+    },
+    {
+      "name": "recent-doc-maintenance.cjs",
+      "bytes": 2311,
+      "sha256": "EB7CAC635078DB3B0C65903B37FB3AEDB9521E5A07059B29A289243DAD0483D6"
+    },
+    {
+      "name": "scripts/activity-watcher.ps1",
+      "bytes": 8969,
+      "sha256": "77C574DE87D94139BC82D59A3F3CC4FBF75F16CAE9B61F7E7AEFD9193C4F87EC"
+    },
+    {
+      "name": "scripts/after-pack.cjs",
+      "bytes": 1958,
+      "sha256": "3115804592003392F1EBB423CE847A80862BAB789E65C171C5443CBCFFBD7FF3"
+    },
+    {
+      "name": "scripts/apply-macro-update.ps1",
+      "bytes": 8374,
+      "sha256": "7D2D84E40A29459A90086142DD59418ABB28116F2E423F2E6FAFE4B5F55AF185"
+    },
+    {
+      "name": "scripts/automation-defaults/_version.txt",
+      "bytes": 6,
+      "sha256": "33158972A53877B421CFE2598B8D93CAB169963A4964B45EE889E85349979018"
+    },
+    {
+      "name": "scripts/automation-defaults/create-cam-folder.ps1",
+      "bytes": 17727,
+      "sha256": "625A3C0E93B729D7FA4BE69890BFD50D6050F009A66B879B576F0EEEFEA0DA52"
+    },
+    {
+      "name": "scripts/automation-defaults/README.md",
+      "bytes": 835,
+      "sha256": "F78FDDA5706A68A15D7CE376F139C1AFDC79B276C472C92BF54B6F295A18B481"
+    },
+    {
+      "name": "scripts/build-cad-utilities.ps1",
+      "bytes": 1870,
+      "sha256": "0246BCB09424DD65D57511ECFD9EDFE1205AE8D655299CF9F1E8718A72F379B5"
+    },
+    {
+      "name": "scripts/capture-sw-assembly-cache.cs",
+      "bytes": 9810,
+      "sha256": "D760A1478F927DAEE87C9C95BC611B02A3A7A62BBFE91754381BCCF07AE86BE2"
+    },
+    {
+      "name": "scripts/capture-sw-assembly-geometry.cs",
+      "bytes": 40363,
+      "sha256": "D3D6A7D674FB6CC0A2822C03C6D262EAFED0AB680E4323A8BE8BFA228982DFD8"
+    },
+    {
+      "name": "scripts/capture-sw-assembly-session.cs",
+      "bytes": 17246,
+      "sha256": "3D04E3343BC4EF0414CF09C998CADA94DA05E4C53E698D68CA4871463B06DBB4"
+    },
+    {
+      "name": "scripts/capture-sw-viewport.ps1",
+      "bytes": 3897,
+      "sha256": "9621A921885BDB9B812D83879B450A039C4C8857AFEF0A1BCFB1DB2208AE8DF0"
+    },
+    {
+      "name": "scripts/capture-sw-viewport.vbs",
+      "bytes": 2331,
+      "sha256": "507E98A2DC2AAEDD427722374D0BE2902DB1CD380C4BB9D0EEB0A48B1E65C8E5"
+    },
+    {
+      "name": "scripts/date-assembly-files.exe",
+      "bytes": 54784,
+      "sha256": "04C1199134501DF991B80B9CC5FE301B73C0947FC99DDD7724795B776B264A2D"
+    },
+    {
+      "name": "scripts/doc-search-worker.cjs",
+      "bytes": 14531,
+      "sha256": "52EA67D4317B1077A91D303B04FE983580A6ED71E414915969563DEBB6FA2394"
+    },
+    {
+      "name": "scripts/extract-embedded-preview.cjs",
+      "bytes": 4507,
+      "sha256": "0040734C00D67FD1D2D239D16B6DFEC0168A6B39773D9978C4D9AA3CA0DC4A64"
+    },
+    {
+      "name": "scripts/extract-sw-thumbnails.ps1",
+      "bytes": 50722,
+      "sha256": "3EDA4B46D79967A12D826EBBD8A7FF0075B51EB6CFA4AF3E7055246B870AD683"
+    },
+    {
+      "name": "scripts/find-sw-addins.ps1",
+      "bytes": 2344,
+      "sha256": "5DC216A46D9BEE4173EE8C7CC5955AAD55190EFF3A5C436E90B7EBF4254BFA7D"
+    },
+    {
+      "name": "scripts/hotkey-helper.ps1",
+      "bytes": 35028,
+      "sha256": "6D7015B6AEC8C388DF13279ADB05C0B2B22EAD2E555EA138CE5F432DA6E7DF4C"
+    },
+    {
+      "name": "scripts/set-ecoqos.ps1",
+      "bytes": 8598,
+      "sha256": "69F845E2B4DBAEE3F4B997E45DAC20A77D455CF566332B7E55A7F6B27F0FDD1C"
+    },
+    {
+      "name": "scripts/solidworks-bridge.ps1",
+      "bytes": 54829,
+      "sha256": "921EFC1F7EEC2B225F28205A25D02E62646D0097E2EAB63DB517642FF4C8F6AD"
+    },
+    {
+      "name": "scripts/solidworks-watcher.vbs",
+      "bytes": 16037,
+      "sha256": "512BA75E935581445CF64EC310B30E6B698DF6E1B745E60774AA277CB3E58C4F"
+    },
+    {
+      "name": "scripts/sw-addin-bridge.ps1",
+      "bytes": 5663,
+      "sha256": "B58514A2F54AA5B1534D941E9BE78B60957F0559AF62FD9ABA5813C027A743C7"
+    },
+    {
+      "name": "scripts/sw-addin-status.ps1",
+      "bytes": 5443,
+      "sha256": "CBBCAC8AF90B53D798C5CD50CA18D8AEC849DE0901A9E619E0B6B389328AB809"
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "bytes": 4678,
+      "sha256": "0101719978BD4273256935FBB160AF131E93221427D453BB190481C56269F2EB"
+    },
+    {
+      "name": "thumbnail-scheduler.cjs",
+      "bytes": 4739,
+      "sha256": "489BC3A93A28D8B83569C41096C6D17D9D7F8868C18BD8F96E823A84C0E55FA1"
+    },
+    {
+      "name": "tools/audit-build-correspondence.cjs",
+      "bytes": 7401,
+      "sha256": "90415BDB27B5B9BE63D56698D2F36A5E9DE2D5A8B8375847AB64A6FC4873152D"
+    },
+    {
+      "name": "tools/audit-packaged-runtime.cjs",
+      "bytes": 3461,
+      "sha256": "AEB2A040626649BE3683C2E9E9BB3F438895048F6789D450372A33FB69349567"
+    },
+    {
+      "name": "tools/date-assembly-files.cs",
+      "bytes": 49225,
+      "sha256": "286FB6F1220C0BB0AD40B151C77A348BC32E7B090F9567B5CC9D813D0048E831"
+    },
+    {
+      "name": "tools/generate-license-inventory.cjs",
+      "bytes": 2569,
+      "sha256": "45ECBE420D58A577A0DC229080EFA42F791CFE1B076A655F39B550ABF9B3EB60"
+    },
+    {
+      "name": "tools/prepare-company-seed.cjs",
+      "bytes": 10486,
+      "sha256": "269EBFED35D11FCB9980E81A6D24F096F0AF1C50FA37E8E70076A861151F5089"
+    },
+    {
+      "name": "tools/read-dxf-metadata.cjs",
+      "bytes": 4723,
+      "sha256": "E43C8AE72F905E6FA437728CB15C4C31EF83FA2ED44B3BE54767184056392E2A"
+    },
+    {
+      "name": "tools/read-macro-projects.ps1",
+      "bytes": 3389,
+      "sha256": "DD852DF6F8DDECCFB8F03B20F6F3AAB0EBC68F4F94E77CEE1DE9AE0D8E372416"
+    },
+    {
+      "name": "tools/renderer-harness/check-document-card-layout.cjs",
+      "bytes": 8179,
+      "sha256": "5ACEAF2A382769ABCB23187454F3FD7006013CA5587800F9ABFC32E2EF76C83F"
+    },
+    {
+      "name": "tools/renderer-harness/check-project-folders.cjs",
+      "bytes": 10364,
+      "sha256": "1E2767684487D24DAF1A35E08CBFA76EDB5ADE85CCE8DE016585735BD7B698B1"
+    },
+    {
+      "name": "tools/renderer-harness/check-recent-folder-buttons.cjs",
+      "bytes": 8369,
+      "sha256": "6697169CCD9CB1FB8EDD0A79916DCD6596041356CA81E7B7B4D7279155191FE2"
+    },
+    {
+      "name": "tools/renderer-harness/check-recent-search.cjs",
+      "bytes": 6740,
+      "sha256": "DEC9B1C4F4110E9E690BE9DF65D10B75C91469EC3F719BC616AE0C082CCDBA2B"
+    },
+    {
+      "name": "tools/renderer-harness/check-update-center.cjs",
+      "bytes": 8288,
+      "sha256": "742022C45A8881D6C14F3A03E75DB2A3282F36B61885C298083768B7D5B4679B"
+    },
+    {
+      "name": "tools/renderer-harness/mock-api.js",
+      "bytes": 23991,
+      "sha256": "E3D0217A3ABB023025952373115306D0D4F4BBBD50519F90E192A482517AB964"
+    },
+    {
+      "name": "tools/renderer-harness/server.cjs",
+      "bytes": 3559,
+      "sha256": "0CB8EE7FA78138AEACE56BA1092C0B8F04E403B9D870D5DC2ED2157CDFD9C616"
+    },
+    {
+      "name": "tools/renderer-smoke/after-pack.cjs",
+      "bytes": 448,
+      "sha256": "B790ECB92FE21B48220CD19FD496ADECF8FE9FD077562F210C63F3202DF9A32B"
+    },
+    {
+      "name": "tools/renderer-smoke/electron-builder-disabled.yml",
+      "bytes": 919,
+      "sha256": "0E18FB8F524F2F38636A879A8613B77DF0C5113D5D86C7127F47C09ABD46EDF6"
+    },
+    {
+      "name": "tools/renderer-smoke/electron-builder-enabled.yml",
+      "bytes": 913,
+      "sha256": "9C41CAE29CD9FAC944017FABFD5E941B0CA42FB3D2DA64DEBFDF90F2E293365B"
+    },
+    {
+      "name": "tools/renderer-smoke/index.html",
+      "bytes": 626,
+      "sha256": "1428BD07AAC2BBB9FB865F7C5201153EDA3B6D9335E6C54BD297DC5DDDA4FF82"
+    },
+    {
+      "name": "tools/renderer-smoke/main.cjs",
+      "bytes": 2918,
+      "sha256": "6A28718B0F87C9C547DF111461AC2A4083F12B3E91C32728C97E34B921C2E37D"
+    },
+    {
+      "name": "tools/renderer-smoke/package.json",
+      "bytes": 194,
+      "sha256": "5F7DAF1C6DEA9D525710F27362115AF1899E0C0CA69DAA4E7ED39404E31169C3"
+    },
+    {
+      "name": "tools/renderer-smoke/preload.cjs",
+      "bytes": 115,
+      "sha256": "539C5707F7497E18B573B1E3CBBF962E603847A543A459A05B8C295D0619F826"
+    },
+    {
+      "name": "tools/renderer-smoke/renderer.js",
+      "bytes": 94,
+      "sha256": "BA576C76A813D8D917FC2DA43B55A1CFF09FFDAC2A12C84DA08FFCF1153CEF9E"
+    },
+    {
+      "name": "tools/renderer-smoke/smoke.css",
+      "bytes": 298,
+      "sha256": "326BEDCC075DC82B346352A8A1226F9E51A2955813728D6C71D12B574C4F20E5"
+    },
+    {
+      "name": "tools/test-activity-probe.cjs",
+      "bytes": 6831,
+      "sha256": "0B80D98BC278792074431B95EB65F17CB419ABCB87143612BCD46350839EC62A"
+    },
+    {
+      "name": "tools/test-bom-weldment.cjs",
+      "bytes": 18280,
+      "sha256": "1209CE99C435EE7CBA1A454C32502DA6195B6234B90424E7C883BC4595410F9A"
+    },
+    {
+      "name": "tools/test-cad-model-bridge.cjs",
+      "bytes": 17832,
+      "sha256": "7681BE843ECF283059BF23BC4E39D67D3490BAD8773F5FE1888F4E7E0CF11740"
+    },
+    {
+      "name": "tools/test-cad-model-cache.cjs",
+      "bytes": 11667,
+      "sha256": "CAA7C4421A9D82C40511423D4044A4E867335BD34B4C115A1170F01B30DA3C97"
+    },
+    {
+      "name": "tools/test-cad-model-capture.cjs",
+      "bytes": 9089,
+      "sha256": "E8C9CE6EFAC2A797DBBFDD4E15365B0FA71A1C1B2931DF740825E292167BEB71"
+    },
+    {
+      "name": "tools/test-cad-model-export.cjs",
+      "bytes": 13962,
+      "sha256": "88B70CE2C5A5A967EC5B7B49D46FB9E29CA59E58CBACD529B6353791F5C3967F"
+    },
+    {
+      "name": "tools/test-cad-model-mirror.cjs",
+      "bytes": 35096,
+      "sha256": "D4D84120BDB8B725028964AEBAABC6712019FFA376F5B1A9106D92F085C3F28A"
+    },
+    {
+      "name": "tools/test-cad-model-runtime.cjs",
+      "bytes": 2864,
+      "sha256": "2630FE6DF38CA0B0DC3718DFD3BD19982384A25F0169D162CA4CC918A8A4A8E2"
+    },
+    {
+      "name": "tools/test-cad-model-session.cjs",
+      "bytes": 2772,
+      "sha256": "9ED0DABA2F5E81591CAD0018D26E16BA16088956C169323F26BA0FD619D1476B"
+    },
+    {
+      "name": "tools/test-cad-model-workflow-timing.cjs",
+      "bytes": 11773,
+      "sha256": "E8C58A0D6703F264045850F37092154C5E70D1969D927B27C0C10A9416C590F4"
+    },
+    {
+      "name": "tools/test-cam-copy-macro.cjs",
+      "bytes": 16343,
+      "sha256": "1827C2FDF6A30AFF1C39E63A04D38014074B51E2A556565C925C972409C27B36"
+    },
+    {
+      "name": "tools/test-cncdxf-output.cjs",
+      "bytes": 18749,
+      "sha256": "BF6417F0D64C3F82C642112711F6D3E7F1743B1DA9F7AE073D5B7E6432560D6F"
+    },
+    {
+      "name": "tools/test-company-seed.cjs",
+      "bytes": 14466,
+      "sha256": "96BADA8CC90C5EDD1C9CBE8068B05CA3BE031272BCFB6EE3C2D406B9183C7F9B"
+    },
+    {
+      "name": "tools/test-create-cam-project-detection.ps1",
+      "bytes": 1370,
+      "sha256": "91C93BFC259C7F4E892E8DAEE9082FDF572F298BFB1A22B1F74A2BE7CC181D6C"
+    },
+    {
+      "name": "tools/test-date-assembly-files.cjs",
+      "bytes": 6181,
+      "sha256": "6A5C19A9860AD6D676A9467BC2EEFFE2D6835B6EAB2FB360A736C97C64EB590B"
+    },
+    {
+      "name": "tools/test-date-assembly-missing.cs",
+      "bytes": 12104,
+      "sha256": "7DB5DC2966BD20FA7141F1D7D9856E0E275DA7BD3CDA05D5153B0ACE438668FB"
+    },
+    {
+      "name": "tools/test-date-assembly-snapshot.cs",
+      "bytes": 3156,
+      "sha256": "A0CEFFDB930FC33E3F89C61014DAC664F29774467833CB99334EA443F430E60B"
+    },
+    {
+      "name": "tools/test-doc-search-worker.cjs",
+      "bytes": 8589,
+      "sha256": "ED1531BD60F7F3D7A6DC1F2895473FBE99EBF6AD60B83B2B43E66CBB346107BF"
+    },
+    {
+      "name": "tools/test-dxf-current-state.cjs",
+      "bytes": 5154,
+      "sha256": "CFCF79C59A7DACBC789A47716A821A2CAAD6F94167A54A31399F45F09D29D531"
+    },
+    {
+      "name": "tools/test-dxf-folder-cache.cjs",
+      "bytes": 10081,
+      "sha256": "5A22FD9B2D5169BB6C13B690FBFB37CE2BAD5C34EF09BA8D81ED032700E8C64D"
+    },
+    {
+      "name": "tools/test-dxf-macro-export-performance.cjs",
+      "bytes": 22836,
+      "sha256": "00BD10D7D8E0C34944FF5B9F20E046D369EAA47960094EC229F69B336A431A15"
+    },
+    {
+      "name": "tools/test-dxf-macro-filters.cjs",
+      "bytes": 62582,
+      "sha256": "7A8655BF22E1A4CD533F7CF7826DA5CCFD0C439FD0B778CAF674FF4441780178"
+    },
+    {
+      "name": "tools/test-dxf-macro-lifecycle.cjs",
+      "bytes": 67915,
+      "sha256": "05446CCB71ED37CC93857857596667F48FDED3243266951BC3345ED1C130C6DA"
+    },
+    {
+      "name": "tools/test-dxf-macro-names.cjs",
+      "bytes": 34059,
+      "sha256": "22627F30D223D447BD0070E501CD36DB4FD337B793B191C1E4DF8DCCACBD8B44"
+    },
+    {
+      "name": "tools/test-dxf-macro-paths.cjs",
+      "bytes": 16664,
+      "sha256": "368B22BFC164F5FEEF5D3187226F5EE2ABE820B84554EB26A6891920DADEC614"
+    },
+    {
+      "name": "tools/test-ecoqos.cjs",
+      "bytes": 1770,
+      "sha256": "432C914D94642EEC9260DCFAA0C5A61206DBF6025CA7A31317192B8CDA466665"
+    },
+    {
+      "name": "tools/test-embedded-preview.cjs",
+      "bytes": 4332,
+      "sha256": "6BADE35D7581A62E8CFBB33041B909E5632BC2CEFF90254E572E309371BFD49A"
+    },
+    {
+      "name": "tools/test-erp-file-links.cjs",
+      "bytes": 7139,
+      "sha256": "F19A798363C311E835EAEF47BC0697215CFC0ED43540535276E17EEA361811C5"
+    },
+    {
+      "name": "tools/test-gcode-parser.cjs",
+      "bytes": 10161,
+      "sha256": "D53E7B021B1578C8CAB3A23A0244FA7F421DC73F572427826425843715C89DD3"
+    },
+    {
+      "name": "tools/test-machining-engine-drilling.cjs",
+      "bytes": 3496,
+      "sha256": "AECEDD45FCF06C5060D426A50E18F8AB5258FAFF8421AC88A4C224270E1098DA"
+    },
+    {
+      "name": "tools/test-machining-engine-face-milling.cjs",
+      "bytes": 4887,
+      "sha256": "F82441B298B68F39AB73674BE6AB2640789F4F1DFC47B6B8185A879384D998B4"
+    },
+    {
+      "name": "tools/test-machining-engine-formulas.cjs",
+      "bytes": 4604,
+      "sha256": "E8C5E081206BACA4053ADBDB2FCE3A46DA5C42DEA893AADFC3F8F17454F0C614"
+    },
+    {
+      "name": "tools/test-machining-engine-local-analysis.cjs",
+      "bytes": 10972,
+      "sha256": "19ADA435FB72C61B05FE6D753DA87DD412417FA19D59F99802A2656DCD42B2EC"
+    },
+    {
+      "name": "tools/test-machining-engine-materials.cjs",
+      "bytes": 5529,
+      "sha256": "18A27F7681607E85E4C72CE095438FDCC8CAE03523C2F25BF85960A652AFE12C"
+    },
+    {
+      "name": "tools/test-machining-engine-mpf-writer.cjs",
+      "bytes": 4183,
+      "sha256": "1916D57C5F3CC792F60CE32BFC86070BD6DD62D4304C1102150424C02A110697"
+    },
+    {
+      "name": "tools/test-machining-engine-solver.cjs",
+      "bytes": 5221,
+      "sha256": "23E4929002C6BDE858EC1A5C7CB80AD5229A992127E66C663F2B74BEDA75F737"
+    },
+    {
+      "name": "tools/test-machining-engine-tapping.cjs",
+      "bytes": 4365,
+      "sha256": "00026F444B36260A9B984CE0CC9788FC3CF40A7D4EC7AF46C798BD9217BCE022"
+    },
+    {
+      "name": "tools/test-machining-engine-worker.cjs",
+      "bytes": 4020,
+      "sha256": "47AB1F0E90D1FE5C728D74580327A9C530C722A208BB3459BAA4A2F2D096DE8C"
+    },
+    {
+      "name": "tools/test-macro-export-folder.cjs",
+      "bytes": 14215,
+      "sha256": "4E0F11D0789121A0FA6458D4DE9A2F28F1B1CABF5A7D0E20CC5162DF6E905619"
+    },
+    {
+      "name": "tools/test-macro-hotkey-helper.cjs",
+      "bytes": 6150,
+      "sha256": "9D1AA9199F2EBE8656D4569F06D7BD39177C8BED1E86DC18E1F0A5312009E3E9"
+    },
+    {
+      "name": "tools/test-macro-launch.cjs",
+      "bytes": 11227,
+      "sha256": "6FF894637E3FA83F6F55A31A318A2D385E93647AF5FA9500ED185634D2417DAB"
+    },
+    {
+      "name": "tools/test-macro-privacy.cjs",
+      "bytes": 1748,
+      "sha256": "76407668B688DA22A2B0FAD77F6EC118C45A19D95DAA3BCDB676CF4E65BF912A"
+    },
+    {
+      "name": "tools/test-macro-settings-sync.cjs",
+      "bytes": 9824,
+      "sha256": "258091C403E596CE2882024B6D3189F82DA88069D589F1890A27DFE7037EF4BF"
+    },
+    {
+      "name": "tools/test-macro-shortcuts-renderer.cjs",
+      "bytes": 5914,
+      "sha256": "2140EAE270F60400D940236E3FC6C1A6907FEC2C6A0B7C3F67BC82C073ED5BFA"
+    },
+    {
+      "name": "tools/test-process-policy.cjs",
+      "bytes": 6751,
+      "sha256": "C93250BA00C9E4D3E906F50B41CEC38D6457B606633853ECD884064098BAFB55"
+    },
+    {
+      "name": "tools/test-project-folders.cjs",
+      "bytes": 15744,
+      "sha256": "EA954A0E8DDA894B84C863EC8D94F7A82442FF0A5B2E58FE8C93710739BD4C7D"
+    },
+    {
+      "name": "tools/test-radius-macro.cjs",
+      "bytes": 33839,
+      "sha256": "8B21C3CE71D06CE44DDF153B3EE69E1E71DB5870555F401C52EFF96EE0D09A9F"
+    },
+    {
+      "name": "tools/test-recent-doc-maintenance.cjs",
+      "bytes": 1838,
+      "sha256": "6FF0DF5D2251BE0654031C7473E3A3295610C17856336449380B4DF33055D44E"
+    },
+    {
+      "name": "tools/test-recent-doc-search.cjs",
+      "bytes": 11876,
+      "sha256": "22369E0F8661F8ABED29C0CEF1E0E75A898A13DECD63DE5540712C96F5F0A385"
+    },
+    {
+      "name": "tools/test-recent-doc-suppression.cjs",
+      "bytes": 3958,
+      "sha256": "987B66FA1EE47EC0437D9DD9D5F9539C1BAB1190B6C55A93ACB12E2BE5D4C22E"
+    },
+    {
+      "name": "tools/test-recent-folder-shortcut.cjs",
+      "bytes": 8659,
+      "sha256": "5D7523D45EF0128EFEEF5DDBEA9F2BD877C37E5C42CA98981100F8D62D2D3812"
+    },
+    {
+      "name": "tools/test-release-hardening.cjs",
+      "bytes": 39438,
+      "sha256": "FEBE5707D4F09E1CA4687DCB2A2B1E2FDDC55DC7579AA71B303399E5B2D4DF9E"
+    },
+    {
+      "name": "tools/test-renderer-polling.cjs",
+      "bytes": 2131,
+      "sha256": "143A78332DE3EDF667188CB691AFDB39ABF0F76F1C7B5E0992F881734B003D1B"
+    },
+    {
+      "name": "tools/test-settings-config.cjs",
+      "bytes": 18369,
+      "sha256": "3107F0E51C1C1FEC33205370679725F8EFF8CFCFF16E766EE1E516F3490DE3E8"
+    },
+    {
+      "name": "tools/test-solidworks-watcher.cjs",
+      "bytes": 5433,
+      "sha256": "2C9B5CF8F1B2598C0F929634E3C237D1EB2C63ED835A2DFAA730FC084C50564E"
+    },
+    {
+      "name": "tools/test-thumbnail-scheduler.cjs",
+      "bytes": 2567,
+      "sha256": "71CC565FA1BEFA656DC15C265BA71DD11B04686889E33532E792B828EF4E130A"
+    },
+    {
+      "name": "tools/test-update-center-host.cjs",
+      "bytes": 8041,
+      "sha256": "877E9CB02B08F5F9031D36A84AF8E075524FE322E65AA07AAB058871518FF9AB"
+    },
+    {
+      "name": "tools/test-updates.cjs",
+      "bytes": 19259,
+      "sha256": "BC24157CE6B4EC05377A06E5A1CABF8D134C0B0EC381CCEF1C7F8905C9E26427"
+    },
+    {
+      "name": "tools/test-viewport-thumbnail.cjs",
+      "bytes": 11261,
+      "sha256": "0F7DBAF53269732EADAA94368732E7D6781C12278FFF90AEEBC7779BE10E3C26"
+    },
+    {
+      "name": "tools/test-worklog-export.cjs",
+      "bytes": 12104,
+      "sha256": "3CBEF6DC478C72D0F3CE40D792D815529B53567DF010451FE5ED3F549B8B417F"
+    },
+    {
+      "name": "tools/test-worklogger-unsaved.cjs",
+      "bytes": 14407,
+      "sha256": "A978E68593668C5E68E726E3F0738AEDEA483413A9E231325705EB3DC18CF008"
+    },
+    {
+      "name": "tools/test-worklogging-settings.cjs",
+      "bytes": 9362,
+      "sha256": "067FBD16435525784E1BD1FA57DAF7E150BECE8EFDFC058636E11EB8C6ACA520"
+    },
+    {
+      "name": "update-center-host.cjs",
+      "bytes": 7788,
+      "sha256": "5EECDE979742229384B0C27988B637A6F5C0DDC355DB67151DB5EA59B5233D73"
+    },
+    {
+      "name": "update-center-preload.cjs",
+      "bytes": 534,
+      "sha256": "F189EFF415F205D9AB0EF55821264AD3F469B522DED3930D6A886DA742430A9D"
+    },
+    {
+      "name": "update-center.css",
+      "bytes": 2052,
+      "sha256": "9AFB0D6FA22A828121882500D563B55105A46D66417C54505EAA05AD28B8F6F7"
+    },
+    {
+      "name": "update-center.html",
+      "bytes": 1996,
+      "sha256": "0A894161409AB379BAB7AA90730DD0782FFA126E42DFCAFE4FCF6637828344D8"
+    },
+    {
+      "name": "update-center.js",
+      "bytes": 4360,
+      "sha256": "41D83AB5EE5DF61BC70611F3E80EA6574E656F43CD40E4D2B77543E00424EAF2"
+    },
+    {
+      "name": "update-releases.cjs",
+      "bytes": 7595,
+      "sha256": "3774CF1A256220D78BA4E93D56864E722609BB2C91E2CCB612CC8EA058B74FEE"
+    },
+    {
+      "name": "update-service.cjs",
+      "bytes": 19201,
+      "sha256": "CAF45D2B76D1E0E35DC61F71DDB2A9B9CE34256885109F8BF73A254FA7954DC0"
+    },
+    {
+      "name": "worklogger-unsaved.cjs",
+      "bytes": 14015,
+      "sha256": "632AA82F8E47D0EA88AEDBE4985C538C31957DF5135F9CD3421F35E7A9632526"
+    }
+  ]
+}

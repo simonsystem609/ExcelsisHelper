@@ -1,0 +1,498 @@
+Option Explicit
+
+#If VBA7 Then
+Private Declare PtrSafe Function ExcelsisShellExecute Lib "shell32.dll" Alias "ShellExecuteW" (ByVal hwnd As LongPtr, ByVal operation As LongPtr, ByVal file As LongPtr, ByVal parameters As LongPtr, ByVal directory As LongPtr, ByVal show As Long) As LongPtr
+#Else
+Private Declare Function ExcelsisShellExecute Lib "shell32.dll" Alias "ShellExecuteW" (ByVal hwnd As Long, ByVal operation As Long, ByVal file As Long, ByVal parameters As Long, ByVal directory As Long, ByVal show As Long) As Long
+#End If
+
+
+' Save the source, copy its complete native file without changing assembly
+' references, then open the copy. No selected-body/face export or Save As rename.
+Private Const swDocPART As Long = 1
+Private Const swDocASSEMBLY As Long = 2
+Private Const swOpenDocOptions_Silent As Long = 1
+Private Const swSaveAsOptions_Silent As Long = 1
+Private Const swDontRebuildActiveDoc As Long = 2
+Private Const MOVEFILE_WRITE_THROUGH As Long = 8
+Private Const MAX_CAM_COPIES As Long = 9999
+Private Const CAM_FOLDER_NAME As String = "CAM"
+Private Const DEFAULT_PROJECT_ROOTS As String = "CompanyProjects;ToolingProjects"
+
+#If VBA7 Then
+Private Declare PtrSafe Function CamCopyFileW Lib "kernel32" Alias "CopyFileW" ( _
+    ByVal sourceName As LongPtr, ByVal targetName As LongPtr, ByVal failIfExists As Long) As Long
+Private Declare PtrSafe Function CamMoveFileExW Lib "kernel32" Alias "MoveFileExW" ( _
+    ByVal sourceName As LongPtr, ByVal targetName As LongPtr, ByVal flags As Long) As Long
+Private Declare PtrSafe Function CamLastError Lib "kernel32" Alias "GetLastError" () As Long
+Private Declare PtrSafe Function CamProcessId Lib "kernel32" Alias "GetCurrentProcessId" () As Long
+#Else
+Private Declare Function CamCopyFileW Lib "kernel32" Alias "CopyFileW" ( _
+    ByVal sourceName As Long, ByVal targetName As Long, ByVal failIfExists As Long) As Long
+Private Declare Function CamMoveFileExW Lib "kernel32" Alias "MoveFileExW" ( _
+    ByVal sourceName As Long, ByVal targetName As Long, ByVal flags As Long) As Long
+Private Declare Function CamLastError Lib "kernel32" Alias "GetLastError" () As Long
+Private Declare Function CamProcessId Lib "kernel32" Alias "GetCurrentProcessId" () As Long
+#End If
+
+Private swApp As Object
+Private gRunning As Boolean
+Private gStage As String
+Private gSettings As String
+Private gTracePath As String
+Private gMarkerPayload As String
+
+Public Sub main()
+    Dim original As Object, source As Object, component As Object, copy As Object
+    Dim fso As Object, selection As Object
+    Dim sourcePath As String, contextPath As String, configuration As String
+    Dim projectRoot As String, camFolder As String, temporary As String, target As String
+    Dim originalSize As Double, originalStamp As Date, sourceWasOpened As Boolean
+    Dim saveErrors As Long, saveWarnings As Long, openErrors As Long, openWarnings As Long
+    Dim activateErrors As Long, originalType As Long, sourceWindow As Long
+    Dim errorNumber As Long, errorText As String, notice As String
+
+    If gRunning Then Exit Sub
+    gRunning = True
+    gTracePath = ""
+    gMarkerPayload = ""
+    gStage = "validate document and project"
+    gStage = "validate document and project"
+    temporary = ""
+    target = ""
+    On Error GoTo Failed
+    Set swApp = Application.SldWorks
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set original = swApp.ActiveDoc
+    If original Is Nothing Then CamFail "Open a saved part, or select exactly one part in a saved assembly."
+    originalType = original.GetType
+    If originalType <> swDocPART And originalType <> swDocASSEMBLY Then CamFail "This macro accepts parts or one selected assembly part, not drawings."
+
+    contextPath = original.GetPathName
+    If Len(contextPath) = 0 Then CamFail "Save the active part or assembly before creating a CAM copy."
+    If originalType = swDocASSEMBLY Then
+        Set selection = original.SelectionManager
+        If selection.GetSelectedObjectCount2(-1) <> 1 Then CamFail "Select exactly one part component, or one face/edge on that part."
+        Set component = selection.GetSelectedObjectsComponent4(1, -1)
+        If component Is Nothing Then CamFail "The selection does not belong to a part component."
+        If component.IsVirtual Then CamFail "Save the selected virtual part to an external SLDPRT file first."
+        sourcePath = component.GetPathName
+        configuration = component.ReferencedConfiguration
+        Set source = component.GetModelDoc2
+    Else
+        sourcePath = contextPath
+        Set source = original
+    End If
+    If Len(sourcePath) = 0 Then CamFail "The selected part has no saved external file."
+    If StrComp(fso.GetExtensionName(sourcePath), "sldprt", vbTextCompare) <> 0 Then CamFail "Select a part, not a subassembly."
+    If Not fso.FileExists(sourcePath) Then CamFail "The original part file is missing or inaccessible: " & sourcePath
+
+    ' Reread on every run, including when SOLIDWORKS keeps the VBA project loaded.
+    gSettings = CamReadUtf8Optional(CamHelperRoot() & "\Macros\macro-settings.json")
+    projectRoot = CamProjectRoot(contextPath, _
+        CamJsonString(gSettings, "projectCodePrefixesText", ""), _
+        CamJsonString(gSettings, "projectRootNamesText", DEFAULT_PROJECT_ROOTS))
+    If Len(projectRoot) = 0 Then CamFail "Could not identify the active document's project root. Configure project prefixes/root folder names in Helper Settings. No CAM folder was created."
+    If Not fso.FolderExists(projectRoot) Then CamFail "The project root is missing or inaccessible: " & projectRoot
+    camFolder = fso.BuildPath(projectRoot, CAM_FOLDER_NAME)
+    CamBeginTrace
+    CamTrace "context=" & contextPath
+    CamTrace "source=" & sourcePath & " | configuration=" & configuration
+    CamTrace "destination=" & camFolder
+    CamStartMarker
+
+    gStage = "load selected part"
+    If source Is Nothing Then
+        Set source = swApp.OpenDoc6(sourcePath, swDocPART, swOpenDocOptions_Silent, configuration, openErrors, openWarnings)
+        sourceWasOpened = Not source Is Nothing
+        If source Is Nothing Then CamFail "Could not load the selected part. SOLIDWORKS error " & CStr(openErrors)
+    End If
+    If source.GetType <> swDocPART Then CamFail "The selected document is not a part."
+    If StrComp(source.GetPathName, sourcePath, vbTextCompare) <> 0 Then CamFail "SOLIDWORKS returned a different source document; no copy was made."
+    If Len(configuration) = 0 Then configuration = source.ConfigurationManager.ActiveConfiguration.Name
+
+    gStage = "save original part"
+    If source.GetSaveFlag Then
+        If Not source.Save3(swSaveAsOptions_Silent, saveErrors, saveWarnings) Then
+            CamFail "The original part could not be saved (error " & CStr(saveErrors) & ", warnings " & CStr(saveWarnings) & "). It was left open; no CAM copy was made."
+        End If
+        If saveErrors <> 0 Then CamFail "SOLIDWORKS reported an error saving the original: " & CStr(saveErrors)
+        If source.GetSaveFlag Then CamFail "The original is still marked unsaved after Save. It was left open; no copy was made."
+    End If
+    CamTrace "source saved | warnings=" & CStr(saveWarnings)
+
+    gStage = "create project CAM folder"
+    If fso.FileExists(camFolder) Then CamFail "A file named CAM blocks the destination folder: " & camFolder
+    If Not fso.FolderExists(camFolder) Then fso.CreateFolder camFolder
+    If Not fso.FolderExists(camFolder) Then CamFail "Could not create the project's CAM folder."
+
+    gStage = "copy native part"
+    originalSize = CDbl(fso.GetFile(sourcePath).Size)
+    originalStamp = fso.GetFile(sourcePath).DateLastModified
+    If originalSize < 512 Then CamFail "The saved source is too small to be a valid native part."
+    temporary = CamNewTemporaryPath(camFolder)
+    CamCopyNew sourcePath, temporary
+    If CDbl(fso.GetFile(temporary).Size) <> originalSize Then CamFail "The copied part has an unexpected size."
+    If CDbl(fso.GetFile(sourcePath).Size) <> originalSize Or fso.GetFile(sourcePath).DateLastModified <> originalStamp Then
+        CamFail "The source file changed during copying. The temporary copy was retained, not opened."
+    End If
+    ' CopyFile carries the source's read-only attribute. Change only the new copy.
+    If (fso.GetFile(temporary).Attributes And 1) <> 0 Then fso.GetFile(temporary).Attributes = fso.GetFile(temporary).Attributes And Not 1
+
+    gStage = "publish unique CAM copy"
+    target = CamPublishCopy(temporary, camFolder, CamBaseName(fso.GetBaseName(sourcePath)))
+    temporary = ""
+    CamTrace "copy=" & target
+
+    gStage = "open CAM copy"
+    openErrors = 0
+    openWarnings = 0
+    Set copy = swApp.OpenDoc6(target, swDocPART, swOpenDocOptions_Silent, configuration, openErrors, openWarnings)
+    If copy Is Nothing Then CamFail "The copy was created but could not be opened (error " & CStr(openErrors) & "). Original left open. Copy: " & target
+    If StrComp(copy.GetPathName, target, vbTextCompare) <> 0 Then CamFail "SOLIDWORKS did not open the expected copy. Original left open. Copy: " & target
+    If StrComp(copy.ConfigurationManager.ActiveConfiguration.Name, configuration, vbTextCompare) <> 0 Then
+        If Not copy.ShowConfiguration2(configuration) Then CamFail "Copy opened, but the selected configuration could not be activated: " & configuration
+    End If
+    Set copy = swApp.ActivateDoc3(target, False, swDontRebuildActiveDoc, activateErrors)
+    If copy Is Nothing Then CamFail "Copy is saved but could not be activated. Original left open. Copy: " & target
+
+    gStage = "close saved original window"
+    If source.GetSaveFlag Then
+        notice = "Original became unsaved again and was kept open."
+    ElseIf StrComp(source.GetPathName, sourcePath, vbTextCompare) <> 0 Then
+        notice = "Original identity changed and its window was kept open."
+    Else
+        sourceWindow = CamHasModelWindow(sourcePath)
+        If originalType = swDocPART Or sourceWasOpened Or sourceWindow = 1 Then
+            swApp.CloseDoc sourcePath
+            Set copy = swApp.ActivateDoc3(target, False, swDontRebuildActiveDoc, activateErrors)
+            If copy Is Nothing Then notice = "Copy is saved and open; activate its model window manually."
+        ElseIf sourceWindow = -1 Then
+            notice = "Could not inspect original windows; no other window was closed."
+        End If
+    End If
+    CamTrace "complete | copy open | warnings=" & CStr(openWarnings) & " | " & notice
+    CamStopMarker
+    CamFinish "CAM copy opened: " & target, notice
+    gRunning = False
+    ExcelsisOpenExportFolder camFolder
+    Exit Sub
+
+Failed:
+    errorNumber = Err.Number
+    errorText = Err.Description
+    On Error Resume Next
+    CamTrace "FAILED | stage=" & gStage & " | " & CStr(errorNumber) & " | " & errorText
+    CamStopMarker
+    gRunning = False
+    If Len(temporary) > 0 Then
+        If Not fso Is Nothing Then
+            If fso.FileExists(temporary) Then errorText = errorText & vbCrLf & "Temporary copy retained: " & temporary
+        End If
+    End If
+    If Len(target) > 0 Then errorText = errorText & vbCrLf & "Copy: " & target
+    If Len(gTracePath) > 0 Then errorText = errorText & vbCrLf & "Log: " & gTracePath
+    CamMessage "Could not finish the CAM copy: " & errorText, True
+    If Len(target) > 0 Then ExcelsisOpenExportFolder camFolder
+End Sub
+
+Private Sub CamFail(ByVal message As String)
+    Err.Raise vbObjectError + 2680, "CreateCAMCopyV1", message
+End Sub
+
+Private Function CamHelperRoot() As String
+    CamHelperRoot = CreateObject("WScript.Shell").SpecialFolders("MyDocuments") & "\Excelsis Helper"
+End Function
+
+Private Function CamRegex(ByVal pattern As String, ByVal value As String) As Boolean
+    Dim expression As Object
+    Set expression = CreateObject("VBScript.RegExp")
+    expression.IgnoreCase = True
+    expression.Pattern = pattern
+    CamRegex = expression.Test(value)
+End Function
+
+Private Function CamRegexEscape(ByVal value As String) As String
+    Dim i As Long, ch As String
+    For i = 1 To Len(value)
+        ch = Mid$(value, i, 1)
+        If InStr(1, "\.^$|?*+()[]{}", ch, vbBinaryCompare) > 0 Then ch = "\" & ch
+        CamRegexEscape = CamRegexEscape & ch
+    Next i
+End Function
+
+Private Function CamProjectRoot(ByVal documentPath As String, ByVal prefixesText As String, ByVal rootsText As String) As String
+    Dim fso As Object, ancestors As Collection
+    Dim current As String, parent As String, name As String, prefix As Variant, rootName As Variant
+    Dim i As Long, child As Long, configuredPrefix As Boolean
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set ancestors = New Collection
+    current = fso.GetParentFolderName(Replace(documentPath, "/", "\"))
+    Do While Len(current) > 0
+        ancestors.Add current
+        parent = fso.GetParentFolderName(current)
+        If StrComp(parent, current, vbTextCompare) = 0 Then Exit Do
+        current = parent
+    Loop
+    For Each prefix In Split(prefixesText, ";")
+        If Len(Trim$(CStr(prefix))) > 0 Then configuredPrefix = True
+    Next prefix
+    For i = ancestors.Count To 1 Step -1
+        name = fso.GetFileName(ancestors(i))
+        If configuredPrefix Then
+            For Each prefix In Split(prefixesText, ";")
+                If Len(Trim$(CStr(prefix))) > 0 Then
+                    If CamRegex("^" & CamRegexEscape(Trim$(CStr(prefix))) & "-[0-9]{2}-[0-9]{2,4}([_\-\s].*)?$", name) Then
+                        CamProjectRoot = ancestors(i)
+                        Exit Function
+                    End If
+                End If
+            Next prefix
+        ElseIf CamRegex("^[A-Za-z][A-Za-z0-9]*-[0-9]{2}-[0-9]{2,4}([_\-\s].*)?$", name) Then
+            CamProjectRoot = ancestors(i)
+            Exit Function
+        End If
+    Next i
+    ' Root-name fallback skips an optional year level; never return the year.
+    For i = ancestors.Count To 2 Step -1
+        For Each rootName In Split(rootsText, ";")
+            If Len(Trim$(CStr(rootName))) > 0 Then
+                If StrComp(fso.GetFileName(ancestors(i)), Trim$(CStr(rootName)), vbTextCompare) = 0 Then
+                    child = i - 1
+                    If CamRegex("^(19|20|21)[0-9]{2}$", fso.GetFileName(ancestors(child))) Then child = child - 1
+                    If child >= 1 Then CamProjectRoot = ancestors(child)
+                    Exit Function
+                End If
+            End If
+        Next rootName
+    Next i
+End Function
+
+Private Function CamBaseName(ByVal value As String) As String
+    Dim expression As Object
+    Set expression = CreateObject("VBScript.RegExp")
+    expression.IgnoreCase = True
+    expression.Pattern = "_CAM[1-9][0-9]*$"
+    CamBaseName = expression.Replace(value, "")
+    If Len(CamBaseName) = 0 Then CamFail "The part name is empty after removing its CAM suffix."
+End Function
+
+Private Function CamNewTemporaryPath(ByVal folder As String) As String
+    Dim fso As Object, candidate As String, attempt As Long
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    For attempt = 1 To 100
+        candidate = fso.BuildPath(folder, ".~cam-copy-" & fso.GetTempName & ".SLDPRT")
+        If Len(candidate) > 259 Then CamFail "The CAM copy path is too long for SOLIDWORKS. Shorten the project/part path first."
+        If Not fso.FileExists(candidate) And Not fso.FolderExists(candidate) Then
+            CamNewTemporaryPath = candidate
+            Exit Function
+        End If
+    Next attempt
+    CamFail "Could not allocate a temporary CAM copy name."
+End Function
+
+Private Sub CamCopyNew(ByVal source As String, ByVal destination As String)
+    Dim failure As Long
+    If CamCopyFileW(StrPtr(source), StrPtr(destination), 1) = 0 Then
+        failure = CamLastError()
+        CamFail "Native file copy failed (Windows " & CStr(failure) & "). Original left open."
+    End If
+End Sub
+
+Private Function CamTryPublish(ByVal source As String, ByVal destination As String) As Long
+    If CamMoveFileExW(StrPtr(source), StrPtr(destination), MOVEFILE_WRITE_THROUGH) = 0 Then CamTryPublish = CamLastError()
+End Function
+
+Private Function CamPublishCopy(ByVal temporary As String, ByVal folder As String, ByVal baseName As String) As String
+    Dim fso As Object, candidate As String, number As Long, failure As Long
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    For number = 1 To MAX_CAM_COPIES
+        candidate = fso.BuildPath(folder, baseName & "_CAM" & CStr(number) & ".SLDPRT")
+        If Len(candidate) > 259 Then CamFail "The numbered CAM part path is too long for SOLIDWORKS."
+        If Not fso.FileExists(candidate) And Not fso.FolderExists(candidate) Then
+            failure = CamTryPublish(temporary, candidate)
+            If failure = 0 Then
+                CamPublishCopy = candidate
+                Exit Function
+            End If
+            If failure <> 80 And failure <> 183 Then CamFail "Could not publish the new copy (Windows " & CStr(failure) & "). Existing files were not overwritten."
+        End If
+    Next number
+    CamFail "All CAM copy numbers are occupied. Existing copies were not overwritten."
+End Function
+
+Private Function CamHasModelWindow(ByVal sourcePath As String) As Long
+    Dim frame As Object, windows As Variant, item As Variant, window As Object, model As Object
+    CamHasModelWindow = -1
+    On Error GoTo Unavailable
+    Set frame = swApp.Frame
+    windows = frame.ModelWindows
+    If Not IsArray(windows) Then Exit Function
+    CamHasModelWindow = 0
+    For Each item In windows
+        Set window = item
+        Set model = window.ModelDoc
+        If Not model Is Nothing Then
+            If StrComp(model.GetPathName, sourcePath, vbTextCompare) = 0 Then
+                CamHasModelWindow = 1
+                Exit Function
+            End If
+        End If
+    Next item
+    Exit Function
+Unavailable:
+    CamHasModelWindow = -1
+End Function
+
+Private Function CamReadUtf8Optional(ByVal filePath As String) As String
+    Dim stream As Object
+    On Error GoTo Unavailable
+    Set stream = CreateObject("ADODB.Stream")
+    stream.Type = 2
+    stream.Charset = "utf-8"
+    stream.Open
+    stream.LoadFromFile filePath
+    CamReadUtf8Optional = stream.ReadText(-1)
+Unavailable:
+    On Error Resume Next
+    If Not stream Is Nothing Then stream.Close
+End Function
+
+' Same flat macro-settings.json string reader used by the existing DXF macros.
+Private Function CamJsonString(ByVal jsonText As String, ByVal key As String, ByVal fallback As String) As String
+    Dim position As Long, ch As String, escape As String, value As String
+    On Error GoTo UseFallback
+    position = InStr(1, jsonText, """" & key & """", vbTextCompare)
+    If position = 0 Then GoTo UseFallback
+    position = InStr(position + Len(key) + 2, jsonText, ":") + 1
+    If position <= 1 Then GoTo UseFallback
+    Do While position <= Len(jsonText)
+        ch = Mid$(jsonText, position, 1)
+        If InStr(1, " " & vbCr & vbLf & vbTab, ch, vbBinaryCompare) = 0 Then Exit Do
+        position = position + 1
+    Loop
+    If Mid$(jsonText, position, 1) <> """" Then GoTo UseFallback
+    position = position + 1
+    Do While position <= Len(jsonText)
+        ch = Mid$(jsonText, position, 1)
+        If ch = """" Then
+            CamJsonString = value
+            Exit Function
+        End If
+        If ch = "\" Then
+            position = position + 1
+            escape = Mid$(jsonText, position, 1)
+            Select Case escape
+                Case """", "\", "/": value = value & escape
+                Case "b": value = value & Chr$(8)
+                Case "f": value = value & Chr$(12)
+                Case "n": value = value & vbLf
+                Case "r": value = value & vbCr
+                Case "t": value = value & vbTab
+                Case "u"
+                    If position + 4 > Len(jsonText) Then GoTo UseFallback
+                    value = value & ChrW(CLng("&H" & Mid$(jsonText, position + 1, 4)))
+                    position = position + 4
+                Case Else: GoTo UseFallback
+            End Select
+        Else
+            value = value & ch
+        End If
+        position = position + 1
+    Loop
+UseFallback:
+    CamJsonString = fallback
+End Function
+
+Private Sub CamBeginTrace()
+    Dim fso As Object, folder As String, stream As Object
+    On Error GoTo Unavailable
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    folder = CamHelperRoot()
+    If Not fso.FolderExists(folder) Then fso.CreateFolder folder
+    gTracePath = fso.BuildPath(folder, "CAM-copy-last.log")
+    Set stream = fso.CreateTextFile(gTracePath, True, True)
+    stream.WriteLine "CreateCAMCopyV1 | " & CStr(Now)
+    stream.Close
+Unavailable:
+End Sub
+
+Private Sub CamTrace(ByVal message As String)
+    Dim stream As Object
+    On Error Resume Next
+    If Len(gTracePath) = 0 Then Exit Sub
+    Set stream = CreateObject("Scripting.FileSystemObject").OpenTextFile(gTracePath, 8, False, -1)
+    stream.WriteLine CStr(Now) & " | " & message
+    stream.Close
+End Sub
+
+Private Sub CamStartMarker()
+    Dim stream As Object
+    On Error GoTo Unavailable
+    gMarkerPayload = "{""schema"":""excelsis-helper-macro-run-v1"",""pid"":" & CStr(CamProcessId()) & _
+        ",""startedAt"":""" & Format$(Now, "yyyy-mm-dd\Thh:nn:ss") & """,""macroName"":""CreateCAMCopyV1.swp""}"
+    Set stream = CreateObject("Scripting.FileSystemObject").CreateTextFile(CamHelperRoot() & "\macro-running.json", True, False)
+    stream.Write gMarkerPayload
+    stream.Close
+Unavailable:
+End Sub
+
+Private Sub CamStopMarker()
+    Dim fso As Object, stream As Object, markerPath As String, current As String
+    On Error Resume Next
+    If Len(gMarkerPayload) = 0 Then Exit Sub
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    markerPath = CamHelperRoot() & "\macro-running.json"
+    If fso.FileExists(markerPath) Then
+        Set stream = fso.OpenTextFile(markerPath, 1, False)
+        current = stream.ReadAll
+        stream.Close
+        If current = gMarkerPayload Then fso.DeleteFile markerPath, True
+    End If
+    gMarkerPayload = ""
+End Sub
+
+Private Sub CamMessage(ByVal message As String, ByVal failed As Boolean)
+    If failed Then
+        MsgBox message, vbExclamation, "Create CAM copy"
+    Else
+        MsgBox message, vbInformation, "Create CAM copy"
+    End If
+End Sub
+
+Private Sub CamFinish(ByVal message As String, ByVal notice As String)
+    On Error Resume Next
+    swApp.Frame.SetStatusBarText message
+    If Len(notice) > 0 Then CamMessage message & vbCrLf & notice, False
+End Sub
+
+Private Sub ExcelsisOpenExportFolder(ByVal folderPath As String)
+    Dim operation As String, failureDetail As String
+#If VBA7 Then
+    Dim shellResult As LongPtr
+#Else
+    Dim shellResult As Long
+#End If
+    On Error GoTo OpenFailed
+    folderPath = Trim$(folderPath)
+    If Len(folderPath) = 0 Then Exit Sub
+    Do While Len(folderPath) > 3 And (Right$(folderPath, 1) = "\" Or Right$(folderPath, 1) = "/")
+        folderPath = Left$(folderPath, Len(folderPath) - 1)
+    Loop
+    operation = "open"
+    shellResult = ExcelsisShellExecute(0, StrPtr(operation), StrPtr(folderPath), 0, 0, 1)
+    If shellResult > 32 Then Exit Sub
+    failureDetail = "Windows shell error " & CStr(shellResult) & "."
+    GoTo OpenWarning
+OpenFailed:
+    failureDetail = "Error " & CStr(Err.Number) & ": " & Err.Description
+    Resume OpenWarning
+OpenWarning:
+    ' A failed folder launch must never invalidate the completed output.
+    On Error Resume Next
+    Err.Clear
+    Debug.Print "Could not open output folder: " & folderPath & " - " & failureDetail
+    MsgBox "Output is available, but Windows could not open its folder:" & vbCrLf & _
+           folderPath & vbCrLf & failureDetail, vbExclamation, "Open output folder"
+    Err.Clear
+End Sub
