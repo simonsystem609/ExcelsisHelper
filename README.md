@@ -1,6 +1,6 @@
 # Excelsis Helper
 
-Excelsis Helper 1.4.37 is an open-source Windows workflow companion
+Excelsis Helper 1.4.39 is an open-source Windows workflow companion
 for SOLIDWORKS. It provides recent-document access, document search,
 read-only embedded/thumbnail preview extraction, SWP macro launching,
 AutoRadius, assembly backup, PDF drawing export, Work Logger, local machining
@@ -9,34 +9,26 @@ capture through the documented SOLIDWORKS API.
 
 ## Download
 
-- [Windows installer](https://github.com/simonsystem609/ExcelsisHelper/releases/download/excelsis-helper-v1.4.37/ExcelsisHelper-1.4.37-Setup.exe)
-- [Release notes and all assets](https://github.com/simonsystem609/ExcelsisHelper/releases/tag/excelsis-helper-v1.4.37)
-- [Exact corresponding-source archive](https://github.com/simonsystem609/ExcelsisHelper/releases/download/excelsis-helper-v1.4.37/ExcelsisHelper-1.4.37-source.zip)
-- [Current CNC and laser macros for Helper 1.4.37](https://github.com/simonsystem609/ExcelsisHelper/releases/tag/excelsis-helper-macros-1.4.37-20261026.1)
+- [Windows installer](https://github.com/simonsystem609/ExcelsisHelper/releases/download/excelsis-helper-v1.4.39/ExcelsisHelper-1.4.39-Setup.exe)
+- [Release notes and all assets](https://github.com/simonsystem609/ExcelsisHelper/releases/tag/excelsis-helper-v1.4.39)
+- [Exact corresponding-source archive](https://github.com/simonsystem609/ExcelsisHelper/releases/download/excelsis-helper-v1.4.39/ExcelsisHelper-1.4.39-source.zip)
 - [SHA-256 checksums](SHA256SUMS.txt)
-- [Licensing and security audit](AUDIT-1.4.37.md)
+- [Licensing and security audit](AUDIT-1.4.39.md)
 
-The installer and application binaries are currently unsigned, so Windows may
-show a SmartScreen warning. Kaspersky 21.26 scanned byte-identical copies of
-the final installer and source ZIP with zero detections or suspicions. Verify
-the installer SHA-256 before running it.
+The installer and application binaries are unsigned. Windows may show a
+SmartScreen warning. Verify the published SHA-256 before running the installer.
 
-This release adds an Update Center for Helper, Viewer and compatible macros,
-recent-document full-path search and configurable project-folder creation.
-Cumulative laser DXF changes cover native rational curves, outline/through-opening
-cleanup and nonuniform stock depth through 20 mm with 0.02 mm tolerance.
-All nine macros, configurable shortcuts, Work Logger, previews and documented
-SOLIDWORKS API capture remain. Electron is patched to 42.11.18. Both
-project-authored native utilities were rebuilt twice with identical outputs;
-no vendor DLL or personal deployment data is bundled.
+Version 1.4.39 improves filename and folder ranking in Recents and Doc Search.
+Either list can queue a reference to a file on a configured ERP share. The
+installer ships with the destination and user fields blank. See the [ERP file
+links guide](source/ExcelsisHelper-1.4.39/docs/tutorial.md) for setup.
 
-Fresh 1.4.37 installations contain the CNC/DXF pairs in revision 20261026.1.
-Use Helper's Settings or Update button, or the compatible Viewer's **Update
-macros** button, for later verified revisions. Updates require approval, back
-up current macros and offer Retry/Later when SOLIDWORKS locks a file.
-Save work and close or restart SOLIDWORKS when prompted. No background macro
-replacement or forced process termination occurs. This revision is only for
-Helper 1.4.37; older compatible streams remain unchanged.
+This release also adds CAM copies and localized weldment cut lists, improves
+laser DXF export and output-folder handling, and adds guarded CAD model export
+retries. Both native utilities were rebuilt from their included C# source.
+
+The separate [CNC and laser macro revision for Helper 1.4.37](https://github.com/simonsystem609/ExcelsisHelper/releases/tag/excelsis-helper-macros-1.4.37-20261026.1)
+is available for that app version. Helper 1.4.39 installs its own updated macros.
 
 Earlier laser DXF revision **20261013.1** adds selection-only/all-visible
 instance scope, embedded full filenames/configurations and safe tight-budget
@@ -66,21 +58,20 @@ target laser-software acceptance have not been performed.
 ## Source and build
 
 The exact expanded corresponding source is committed under
-[`source/ExcelsisHelper-1.4.37/`](source/ExcelsisHelper-1.4.37/).
+[`source/ExcelsisHelper-1.4.39/`](source/ExcelsisHelper-1.4.39/).
 Older complete source snapshots are preserved at their immutable release
 tags and source archives rather than duplicated on the current branch.
 
 On Windows with Node.js 24:
 
 ```powershell
-npm.cmd ci
-node node_modules/electron/install.js
+npm.cmd ci --legacy-peer-deps --ignore-scripts
 npm.cmd test
-npm.cmd run dist
+npm.cmd run dist -- --win nsis --publish never
 ```
 
 See
-[`docs/BUILDING.md`](source/ExcelsisHelper-1.4.37/docs/BUILDING.md)
+[`docs/BUILDING.md`](source/ExcelsisHelper-1.4.39/docs/BUILDING.md)
 for the complete non-launching build and inspection flow.
 
 ## Project links
